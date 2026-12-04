@@ -1,0 +1,150 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap');
+
+:root {
+  --fundo-primario: #FCFBF9; 
+  --fundo-secundario: #F3EFEA;
+  --branco: #FFFFFF;
+
+--botoes: #A34E30;            /* Terracota queimado: mais presença e contraste WCAG AA */
+  --botoes-hover: #823B22;      /* Terracota profundo no hover */
+  --corsuporte: #3D5A4C;        /* Verde sálvia escuro: mais elegante que o oliva acinzentado */
+
+  /* Tipografia (Textos) */
+  --texto-primario: #1F1B18;    /* Carvão quente: destaca melhor a Playfair Display */
+  --texto-secundario: #5C554F;  /* Taupe mais nítido para textos de apoio */
+  --texto-claro: #FFFFFF;       /* Texto claro com leitura limpa nos botões */
+
+  --borda: #E2DBD2;   /* Bege Médio: linhas finas de separação e bordas de inputs */
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--fundo-primario);
+    width: 100%;
+    height: 100%;
+}
+
+.pagina {
+    width: 70%;
+}
+
+#navbar {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.2rem;
+    align-items: center;
+    margin: auto;
+}
+
+#logopalberdade {
+    width: 32px;
+}
+
+#titleicon {
+    display: flex;
+    gap: 10px;
+}
+
+#inicio{
+    margin-top: 1rem;
+    background-image: linear-gradient(to left, rgba(180, 169, 160, 0.85) 35%, rgba(31, 27, 24, 0.2) 70%, transparent), url(../Img/Fundo.jpg);
+    height: 90vh;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    padding: 40px;
+
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-end;
+    flex-direction: column;
+}
+
+#inicio > div {
+    max-width: 500px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+
+}
+
+.saibamais {
+    background-color: var(--botoes);
+    padding: 0.8rem;
+    text-decoration: none;
+    font-weight: bold;
+    color: var(--texto-primario);
+    border: 2px solid var(--texto-primario);
+    border-radius: 0.5em;
+    font-size: 1.2rem;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    color: var(--texto-primario);
+}
+
+.blocos {
+    margin-top: 4rem;
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+    gap: 1.5rem;
+}
+
+.bloco {
+    margin-top: 1rem;
+    display: flex;
+    gap: 1em;
+    margin: auto;
+    width: 60%;
+    border: 5px solid var(--borda);
+
+    border-radius: 1rem;
+}
+
+.valorlocal {
+    display: flex;
+}
+
+.imgbloco {
+    width: 200px;
+    height: 200px;
+    border-radius: 1em;
+
+    display: block;
+    object-fit: cover;
+}
+
+.btntrocar {
+    border: none;
+    cursor: pointer;
+    font-size: 2rem;
+    background-color: var(--fundo-secundario);
+    border: 3px solid var(--borda);
+    width: 128px;
+}
+
+.trocarhotel {
+    display: flex;
+    justify-content: space-between;
+    gap: 2rem;
+}
+
+.blococontent {
+    padding: 0.5em;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: space-between;
+}

@@ -1,14 +1,15 @@
 const megasena = []
 const cartela = []
 let numeroacertado = 0;
+const seusnumeros = [ 6 , 27 , 42 , 37 , 31 , 22 ]
 
 for (let i = 0; i < 6; i++) {
-    let numerosena = Math.floor(Math.random() * 99)
+    let numerosena = Math.floor(Math.random() * 60)
     megasena.push(numerosena)
 }
 
 megasena.sort((a, b) => a - b)
-console.log(megasena);
+seusnumeros.sort((a, b) => a - b)
 
 function SuaCartela(num1, num2, num3, num4, num5, num6) {
     cartela.push(num1, num2, num3, num4, num5, num6)
@@ -23,4 +24,31 @@ function SuaCartela(num1, num2, num3, num4, num5, num6) {
     return numeroacertado
 }
 
-console.log(SuaCartela(10, 21, 34, 45, 67, 88))
+SuaCartela(seusnumeros[0], seusnumeros[1], seusnumeros[2], seusnumeros[3], seusnumeros[4], seusnumeros[5])
+console.log(`Numeros sorteados da  MegaSena ${megasena}`)
+console.log(`Seus Numeros: ${seusnumeros}`);
+
+switch (numeroacertado) {
+    case 0:
+        console.log("Voce nao acertou nenhum numero :D");
+        
+    case 1:
+        console.log(`Voce acertou ${numeroacertado} Numero`);
+        break;
+    case 2:
+        console.log(`Voce acertou ${numeroacertado} Numeros`);
+        break;
+    case 3:
+        console.log(`Voce acertou ${numeroacertado} Numeros`);
+        break;
+    case 4:
+        console.log(`Voce acertou ${numeroacertado} Numeros`);
+        break;
+    case 5:
+        console.log(`Voce acertou ${numeroacertado} Numeros`);
+        break;
+    case 6:
+        console.log(`Voce acertou ${numeroacertado} Numeros`);
+        console.log("VOCE GANHOU A MEGASENA ( 5 Mil reais )")
+        break;
+}

@@ -5,7 +5,11 @@ const seusnumeros = [ 6 , 27 , 42 , 37 , 31 , 22 ]
 
 for (let i = 0; i < 6; i++) {
     let numerosena = Math.floor(Math.random() * 60)
-    megasena.push(numerosena)
+    if (megasena.includes(numerosena)) {
+        i--
+    } else {
+        megasena.push(numerosena)
+    }
 }
 
 megasena.sort((a, b) => a - b)

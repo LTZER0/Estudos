@@ -124,7 +124,9 @@ const EmailLogin = prompt("Login - Email: ")
 const SenhaLogin = prompt("Login - Senha: ")
 novouser.logar(EmailLogin, SenhaLogin)
 
-*/\\/*
+*/
+
+/*
 
 class Produto {
     constructor(nome, preco) {

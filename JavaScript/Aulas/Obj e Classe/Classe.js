@@ -124,4 +124,36 @@ const EmailLogin = prompt("Login - Email: ")
 const SenhaLogin = prompt("Login - Senha: ")
 novouser.logar(EmailLogin, SenhaLogin)
 
+*/\\/*
+
+class Produto {
+    constructor(nome, preco) {
+        this.nome = nome
+        this._preco = preco
+    }
+
+    set preco(NovoPreco) {
+        if (NovoPreco <= 0) {
+            console.log("seu produto tem que ser maior que zero")
+        } else {
+            console.log(`Novo Preco: ${NovoPreco}`);
+            this._preco = NovoPreco;
+        }
+    }
+
+    get preco() {
+        return "R$" + this._preco
+    }
+}
+
+const camiseta = new Produto("Camiseta", 50);
+
+console.log(camiseta.preco); // Deve mostrar: R$ 50
+
+camiseta.preco = -20;        // Deve mostrar: Erro: o preço precisa ser maior que zero!
+console.log(camiseta.preco); // Deve continuar mostrando: R$ 50
+
+camiseta.preco = 80;
+console.log(camiseta.preco); // Deve mostrar: R$ 80
+
 */

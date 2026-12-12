@@ -37,14 +37,22 @@ class Conta {
             console.log(`Voce sacou R$ ${valor}`);
             this.#saldo -= valor
 
-            return `Saldo: R$ ${this.saldo}`
+            return true
         } else {
-            return `Sem dinheiro para sacar. \nSaldo: R$ ${this.saldo}`
+            return false
         }
     }
 
     verextrato() {
         return `Titular: ${this.Titular} | Saldo: R$ ${this.saldo}`
+    }
+
+    transferir(valor, recebedor) {
+        const deucerto = this.sacar(valor)
+
+        if(deucerto) {
+            recebedor.depositar(valor)
+        }
     }
 }
 
@@ -56,7 +64,7 @@ class ContaCorrente extends Conta {
 
     sacar(valor) {
         const valorfinal = valor + this.taxasaque
-        return super.sacar(valorTotal);
+        return super.sacar(valorfinal);
     }
 }
 
@@ -74,4 +82,12 @@ class ContaPoupanca extends Conta {
 
 const poupanca = new ContaPoupanca("Lucas", 200, 0.10);
 poupanca.aplicarRendimento();
-console.log(poupanca.verextrato()); // Tem que mostrar Saldo: R$ 220
+console.log(poupanca.verextrato()); 
+
+const contaLucas = new ContaCorrente("Lucas", 100);
+const contaAna = new ContaPoupanca("Ana", 200);
+
+contaAna.transferir(50, contaLucas);
+
+console.log(contaAna.verextrato());   // Saldo: R$ 150
+console.log(contaLucas.verextrato()); // Saldo: R$ 150

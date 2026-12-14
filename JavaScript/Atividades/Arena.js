@@ -54,7 +54,7 @@ class Guerreiro extends Personagem {
     let danoFinal = this.forca;
 
     if (this.vida < 30) {
-      danoFinal = this.forca * 2;
+      danoFinal = this.forca * 4;
       console.log(`${this.nome} entrou em FÚRIA!`);
     }
 
@@ -93,6 +93,19 @@ class Mago extends Personagem {
   }
 }
 
+class TheRedDragon extends Personagem {
+  constructor(nome, PoderMagico = 30) {
+    super(nome, 350)
+    this.boladefogo = PoderMagico
+  }
+
+  atacar(alvo) {
+    let danoBase = this.boladefogo
+    alvo.receberDano(danoBase)
+    console.log(`${this.nome} acertou ${alvo.nome} causando ${danoBase} de dano.`);;
+  }
+}
+
 class Arena {
   iniciarDuelo(lutador1, lutador2) {
     console.log(`=== DUELO INICIADO: ${lutador1.nome} vs ${lutador2.nome} ===\n`);
@@ -122,8 +135,8 @@ class Arena {
   }
 }
 
-const thorin = new Guerreiro("Thorin", 18);
-const merlin = new Mago("Merlin", 22);
+const Lucas = new Guerreiro("LucaToy", Math.floor(Math.random() * 500));
+const Gaucho = new TheRedDragon("O DRAGAO VERMELHO", Math.floor(Math.random() * 500));
 const arena = new Arena();
 
-arena.iniciarDuelo(thorin, merlin);
+arena.iniciarDuelo(Lucas, Gaucho);

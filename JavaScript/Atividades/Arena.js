@@ -54,7 +54,7 @@ class Guerreiro extends Personagem {
     let danoFinal = this.forca;
 
     if (this.vida < 30) {
-      danoFinal = this.forca * 4;
+      danoFinal = this.forca * 1.5;
       console.log(`${this.nome} entrou em FÚRIA!`);
     }
 
@@ -135,8 +135,8 @@ class Arena {
   }
 }
 
-const Lucas = new Guerreiro("LucaToy", Math.floor(Math.random() * 500));
-const Gaucho = new TheRedDragon("O DRAGAO VERMELHO", Math.floor(Math.random() * 500));
+const Marcos = new Mago("Marcos", 17)
+const Lucas = new TheRedDragon("Lucas", 3)
 const arena = new Arena();
 
-arena.iniciarDuelo(Lucas, Gaucho);
+arena.iniciarDuelo(Lucas, Marcos);

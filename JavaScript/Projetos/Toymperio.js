@@ -42,18 +42,13 @@ class Lutadores {
 
 class Sagrados extends Lutadores {
     #podersagrado
-    #vida
 
     constructor(nome, PoderSagrado = 10) {
         super(nome)
-        this.#vida = 200
+
         this.#podersagrado = PoderSagrado
     }
-
-    get vida() {
-        return this.#vida
-    }
-
+    
     get podersagrado() {
         return this.#podersagrado
     }
@@ -68,18 +63,17 @@ class Sagrados extends Lutadores {
         }
     }
 
-    mascarar() {
-        this.#vida += 100
-        this.#podersagrado += 10
+    mascarar(alvo) {
+        this.curar( 100 )
+        this.atacar( alvo )
     }
 }
 
 
-const novocara = new Sagrados("lucas", 120)
-const outrocara = new Sagrados("Master", 110)
+const novocara = new Sagrados("lucas", 20)
+const outrocara = new Sagrados("Master", 10)
 
-while ( novocara.vida > 0 || outrocara.vida > 0) {
+while ( novocara.vida > 0 && outrocara.vida > 0) {
     novocara.atacar(outrocara)
-    novocara.mascarar()
     outrocara.atacar(novocara)
 }

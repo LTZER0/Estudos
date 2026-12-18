@@ -103,14 +103,14 @@ class demonios extends Lutadores {
     receberdano(dano, alvo) {
         super.receberdano(dano)
         if (alvo) {
-            alvo.receberdano(this.#poderdemoniaco / 4)
+            alvo.receberdano(dano / 4)
         }
     }
 }
 
 
 const novocara = new Sagrados("lucas", 5)
-const outrocara = new Sagrados("Master", 10)
+const outrocara = new demonios("Master", 25)
 
 while (novocara.estaVivo && outrocara.estaVivo) {
     novocara.atacar(outrocara)

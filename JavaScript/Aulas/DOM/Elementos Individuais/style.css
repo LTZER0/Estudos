@@ -1,0 +1,53 @@
+body {
+
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+
+    min-width: 100vw;
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+#quadrado {
+    width: 200px;
+    height: 200px;
+
+    background-color: black;
+}
+
+#chao {
+    width: 1000px;
+    height: 20px;
+    background-color: green;
+}
+
+#botao {
+    margin-top: 1rem;
+    padding: 1rem;
+    border: none;
+    background-color: black;
+    color: white;
+    border-radius: 1rem;
+
+    cursor: pointer;
+}
+
+@keyframes pular {
+    0% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+    100% {
+        transform: translateY(0);
+    }
+}
+.quadrado {
+    animation: pular 1s ease 0.5s;
+}
